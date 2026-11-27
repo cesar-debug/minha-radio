@@ -1,0 +1,23 @@
+name: Gerar APK Android
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar APK com Flet
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: apk
+
+      - name: Disponibilizar APK para Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-radio-apk
+          path: build/apk/*.apk
